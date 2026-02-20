@@ -1,0 +1,12 @@
+{
+  "name": "@saas-app/email",
+  "version": "0.0.1",
+  "private": true,
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "dependencies": {
+    "resend": "^4.0.0",
+    "@react-email/components": "^0.0.25",
+    "react": "^19.0.0"
+  }
+}
