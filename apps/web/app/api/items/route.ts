@@ -76,13 +76,10 @@ export async function POST(request: NextRequest) {
     }
   }
 
-  const result = await db.insert(items).values({
-    ...parsed.data,
-    userId: user.id,
-  });
-  const id = Number((result[0] as unknown as { insertId: string }).insertId);
-
-  const [created] = await db.select().from(items).where(eq(items.id, id)).limit(1);
+  const [created] = await db
+    .insert(items)
+    .values({ ...parsed.data, userId: user.id })
+    .returning();
 
   return NextResponse.json(created, { status: 201 });
 }

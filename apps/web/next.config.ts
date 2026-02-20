@@ -3,7 +3,7 @@ import type { NextConfig } from "next";
 const NODE_NATIVE_PACKAGES = [
   "bullmq",
   "ioredis",
-  "mysql2",
+  "pg",
   "drizzle-orm",
   "lucia",
   "@lucia-auth/adapter-drizzle",

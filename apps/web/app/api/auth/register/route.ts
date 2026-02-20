@@ -38,10 +38,11 @@ export async function POST(request: NextRequest) {
   }
 
   const passwordDigest = await bcrypt.hash(password, 12);
-  const result = await db.insert(users).values({ email, passwordDigest });
-  const userId = Number(
-    (result[0] as unknown as { insertId: string }).insertId
-  );
+  const [inserted] = await db
+    .insert(users)
+    .values({ email, passwordDigest })
+    .returning({ id: users.id });
+  const userId = inserted.id;
 
   // Assign free plan
   const [freePlan] = await db

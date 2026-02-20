@@ -1,12 +1,11 @@
-import { drizzle } from "drizzle-orm/mysql2";
-import mysql from "mysql2/promise";
+import { drizzle } from "drizzle-orm/node-postgres";
+import pg from "pg";
 import * as schema from "./schema";
 
-const pool = mysql.createPool({
-  uri: process.env.DATABASE_URL!,
-  waitForConnections: true,
-  connectionLimit: 10,
+const pool = new pg.Pool({
+  connectionString: process.env.DATABASE_URL!,
+  max: 10,
 });
 
-export const db = drizzle(pool, { schema, mode: "default" });
+export const db = drizzle(pool, { schema });
 export type DB = typeof db;

@@ -1,0 +1,38 @@
+{$DOMAIN:localhost} {
+	# Reverse proxy to Next.js
+	reverse_proxy web:3000
+
+	# SSE stream — disable buffering
+	@sse path /api/stream
+	handle @sse {
+		reverse_proxy web:3000 {
+			flush_interval -1
+			transport http {
+				read_timeout 0
+			}
+		}
+	}
+
+	# Auth rate limiting
+	@auth path /api/auth/*
+	handle @auth {
+		rate_limit {remote.ip} 5r/m 3
+		reverse_proxy web:3000
+	}
+
+	# Security headers
+	header {
+		X-Frame-Options "SAMEORIGIN"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		-Server
+	}
+
+	# Gzip
+	encode gzip
+
+	log {
+		output file /var/log/caddy/access.log
+	}
+}
