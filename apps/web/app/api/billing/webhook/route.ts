@@ -1,11 +1,16 @@
 import { NextRequest, NextResponse } from "next/server";
 import { stripe } from "@/lib/stripe";
+import { billingEnabled } from "@/lib/billing";
 import { db, users, subscriptions, plans } from "@saas-app/db";
 import { eq, and } from "drizzle-orm";
 import { emailQueue } from "@saas-app/queue";
 import type Stripe from "stripe";
 
 export async function POST(request: NextRequest) {
+  if (!billingEnabled) {
+    return NextResponse.json({ received: true, billing: "disabled" });
+  }
+
   const body = await request.text();
   const sig = request.headers.get("stripe-signature");
 

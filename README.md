@@ -176,19 +176,37 @@ docker compose exec postgres psql -U saas_app -d saas_app \
 ```bash
 # 1. Copy and configure
 cp .env.prod.example .env
-# Edit .env with real values (DOMAIN, POSTGRES_PASSWORD, STRIPE keys, etc.)
+# Edit .env with real values:
+# - DOMAIN, POSTGRES_PASSWORD, REDIS_PASSWORD
+# - STRIPE keys + STRIPE_PRICE_ID_PRO + STRIPE_PRICE_ID_ENTERPRISE
+# - RESEND_API_KEY, EMAIL_FROM
+#
+# Optional:
+# - BILLING_ENABLED=0 to run the app without Stripe/billing module
 
 # 2. Deploy
 ./deploy.sh
+
+# Optional: deploy specific branch
+DEPLOY_BRANCH=master ./deploy.sh
+
+# If TLS/443 is handled outside Docker (e.g. TrustTunnel, Nginx on host):
+USE_CADDY=0 ./deploy.sh
 ```
 
 Caddy handles SSL automatically via Let's Encrypt. No certbot needed.
 
+`deploy.sh` pulls latest code, starts infra, pushes DB schema, seeds plans, then starts app services.
 Production stack: PostgreSQL + Redis + Web + Worker + Caddy. All behind Docker Compose with resource limits and health checks.
 
 ## Environment Variables
 
 See `.env.example` (dev) and `.env.prod.example` (production) for all required variables.
+
+### Billing as Optional Module
+
+- Set `BILLING_ENABLED=0` to disable billing/Stripe routes and UI entry points.
+- If `BILLING_ENABLED` is not set, billing is enabled only when Stripe is configured.
 
 ## Namespace
 

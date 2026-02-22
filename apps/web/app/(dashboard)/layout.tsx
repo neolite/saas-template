@@ -12,6 +12,7 @@ import Button from "@mui/material/Button";
 import NextLink from "next/link";
 import LogoutButton from "@/components/LogoutButton";
 import SubscriptionBadge from "@/components/SubscriptionBadge";
+import { billingEnabled } from "@/lib/billing";
 
 export default async function DashboardLayout({
   children,
@@ -43,9 +44,11 @@ export default async function DashboardLayout({
           <Button component={NextLink} href="/items" color="inherit" sx={{ mr: 1 }}>
             Items
           </Button>
-          <Button component={NextLink} href="/billing" color="inherit" sx={{ mr: 1 }}>
-            Billing
-          </Button>
+          {billingEnabled && (
+            <Button component={NextLink} href="/billing" color="inherit" sx={{ mr: 1 }}>
+              Billing
+            </Button>
+          )}
           <Button component={NextLink} href="/account" color="inherit" sx={{ mr: 1 }}>
             Account
           </Button>

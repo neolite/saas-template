@@ -13,10 +13,9 @@
 		}
 	}
 
-	# Auth rate limiting
+	# Auth endpoints
 	@auth path /api/auth/*
 	handle @auth {
-		rate_limit {remote.ip} 5r/m 3
 		reverse_proxy web:3000
 	}
 
@@ -33,6 +32,6 @@
 	encode gzip
 
 	log {
-		output file /var/log/caddy/access.log
+		output stdout
 	}
 }

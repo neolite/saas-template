@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 
-const PROTECTED = ["/items", "/billing", "/account", "/admin"];
+const PROTECTED = ["/items", "/billing", "/account", "/admin", "/dashboard"];
 const AUTH_PAGES = ["/login", "/register", "/forgot-password", "/reset-password"];
 
 const SESSION_COOKIE_NAME = "sa_session";
@@ -20,7 +20,7 @@ export function middleware(request: NextRequest) {
   }
 
   if (hasSession && isAuthPage) {
-    return NextResponse.redirect(new URL("/", request.url));
+    return NextResponse.redirect(new URL("/items", request.url));
   }
 
   return NextResponse.next();

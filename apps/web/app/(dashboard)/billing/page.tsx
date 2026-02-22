@@ -22,11 +22,17 @@ interface Subscription {
   itemLimit: number;
 }
 
+interface PlansResponse {
+  enabled?: boolean;
+  plans?: Plan[];
+}
+
 export default function BillingPage() {
   const [plans, setPlans] = useState<Plan[]>([]);
   const [subscription, setSubscription] = useState<Subscription | null>(null);
   const [loading, setLoading] = useState("");
   const [error, setError] = useState("");
+  const [enabled, setEnabled] = useState(true);
 
   useEffect(() => {
     fetch("/api/me")
@@ -35,7 +41,15 @@ export default function BillingPage() {
 
     fetch("/api/billing/plans")
       .then((r) => r.json())
-      .then(setPlans)
+      .then((data: Plan[] | PlansResponse) => {
+        if (Array.isArray(data)) {
+          setPlans(data);
+          setEnabled(true);
+          return;
+        }
+        setEnabled(data.enabled !== false);
+        setPlans(data.plans ?? []);
+      })
       .catch(() => setError("Failed to load billing plans"));
   }, []);
 
@@ -106,6 +120,11 @@ export default function BillingPage() {
           {error}
         </Alert>
       )}
+      {!enabled && (
+        <Alert severity="info" sx={{ mb: 3 }}>
+          Billing is disabled for this deployment.
+        </Alert>
+      )}
 
       <Grid container spacing={3}>
         {plans.map((plan) => (
@@ -135,7 +154,7 @@ export default function BillingPage() {
                   <Button
                     variant="contained"
                     onClick={() => handleCheckout(plan.id)}
-                    disabled={loading === String(plan.id)}
+                    disabled={!enabled || loading === String(plan.id)}
                   >
                     {loading === String(plan.id) ? "Loading..." : "Subscribe"}
                   </Button>
@@ -151,7 +170,7 @@ export default function BillingPage() {
           <Button
             variant="outlined"
             onClick={handlePortal}
-            disabled={loading === "portal"}
+            disabled={!enabled || loading === "portal"}
           >
             Manage Subscription
           </Button>

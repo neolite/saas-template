@@ -16,7 +16,7 @@ export default async function AdminLayout({
 }) {
   const { user } = await getSession();
   if (!user) redirect("/login");
-  if (user.role !== "admin") redirect("/");
+  if (user.role !== "admin") redirect("/items");
 
   return (
     <Box sx={{ minHeight: "100vh", bgcolor: "background.default" }}>
@@ -38,7 +38,7 @@ export default async function AdminLayout({
           <Button component={NextLink} href="/admin/jobs" color="inherit" sx={{ mr: 1 }}>
             Jobs
           </Button>
-          <Button component={NextLink} href="/" color="inherit" sx={{ mr: 2 }}>
+          <Button component={NextLink} href="/items" color="inherit" sx={{ mr: 2 }}>
             Back to App
           </Button>
           <LogoutButton />

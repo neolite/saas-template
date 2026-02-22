@@ -120,6 +120,9 @@ importers:
       ioredis:
         specifier: ^5.3.0
         version: 5.9.3
+      tsx:
+        specifier: ^4.0.0
+        version: 4.21.0
     devDependencies:
       '@types/node':
         specifier: ^22.0.0
@@ -130,9 +133,6 @@ importers:
       drizzle-orm:
         specifier: ^0.36.0
         version: 0.36.4(@types/pg@8.16.0)(@types/react@19.2.14)(mysql2@3.17.4)(pg@8.18.0)(react@19.2.4)
-      tsx:
-        specifier: ^4.0.0
-        version: 4.21.0
       typescript:
         specifier: ^5.5.0
         version: 5.9.3
@@ -142,6 +142,9 @@ importers:
       '@lucia-auth/adapter-drizzle':
         specifier: ^1.1.0
         version: 1.1.0(drizzle-orm@0.36.4(@types/pg@8.16.0)(@types/react@19.2.14)(mysql2@3.17.4)(pg@8.18.0)(react@19.2.4))(lucia@3.2.2)
+      drizzle-kit:
+        specifier: ^0.28.0
+        version: 0.28.1
       drizzle-orm:
         specifier: ^0.36.0
         version: 0.36.4(@types/pg@8.16.0)(@types/react@19.2.14)(mysql2@3.17.4)(pg@8.18.0)(react@19.2.4)
@@ -155,9 +158,6 @@ importers:
       '@types/pg':
         specifier: ^8.11.0
         version: 8.16.0
-      drizzle-kit:
-        specifier: ^0.28.0
-        version: 0.28.1
 
   packages/domain:
     dependencies:

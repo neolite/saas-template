@@ -1,10 +1,18 @@
 import { NextResponse } from "next/server";
 import { requireAuth } from "@/lib/auth";
 import { stripe, stripeConfigured } from "@/lib/stripe";
+import { billingEnabled } from "@/lib/billing";
 import { db, users } from "@saas-app/db";
 import { eq } from "drizzle-orm";
 
 export async function POST() {
+  if (!billingEnabled) {
+    return NextResponse.json(
+      { error: "Billing is disabled for this deployment" },
+      { status: 503 }
+    );
+  }
+
   if (!stripeConfigured) {
     return NextResponse.json(
       { error: "Stripe is not configured on server" },
