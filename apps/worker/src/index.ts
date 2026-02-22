@@ -1,6 +1,7 @@
 import Fastify from "fastify";
 import { createItemProcessingWorker } from "./itemProcessingWorker";
 import { createEmailWorker } from "./emailWorker";
+import { createContentGenerationWorker } from "./contentGenerationWorker";
 
 async function main() {
   const app = Fastify({
@@ -17,7 +18,11 @@ async function main() {
 
   await app.ready();
 
-  const workers = [createItemProcessingWorker(), createEmailWorker()];
+  const workers = [
+    createItemProcessingWorker(),
+    createEmailWorker(),
+    createContentGenerationWorker(),
+  ];
   app.log.info(`Started ${workers.length} BullMQ workers`);
 
   await app.listen({

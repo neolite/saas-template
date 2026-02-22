@@ -9,6 +9,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@saas-app/ai": "workspace:*",
     "@saas-app/db": "workspace:*",
     "@saas-app/queue": "workspace:*",
     "@saas-app/shared": "workspace:*",

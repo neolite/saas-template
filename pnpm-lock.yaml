@@ -35,6 +35,9 @@ importers:
       '@mui/material-nextjs':
         specifier: ^6.0.0
         version: 6.5.0(@emotion/cache@11.14.0)(@emotion/react@11.14.0(@types/react@19.2.14)(react@19.2.4))(@types/react@19.2.14)(next@15.0.0(react-dom@19.2.4(react@19.2.4))(react@19.2.4))(react@19.2.4)
+      '@saas-app/ai':
+        specifier: workspace:*
+        version: link:../../packages/ai
       '@saas-app/db':
         specifier: workspace:*
         version: link:../../packages/db
@@ -102,6 +105,9 @@ importers:
 
   apps/worker:
     dependencies:
+      '@saas-app/ai':
+        specifier: workspace:*
+        version: link:../../packages/ai
       '@saas-app/db':
         specifier: workspace:*
         version: link:../../packages/db
@@ -142,6 +148,8 @@ importers:
       typescript:
         specifier: ^5.5.0
         version: 5.9.3
+
+  packages/ai: {}
 
   packages/db:
     dependencies:

@@ -1,5 +1,5 @@
 import { Queue } from "bullmq";
-import type { ItemProcessingJobData, EmailJobData } from "./types";
+import type { ItemProcessingJobData, EmailJobData, ContentGenerationJobData } from "./types";
 
 export const redisConnection = {
   host: process.env.REDIS_HOST ?? "localhost",
@@ -14,5 +14,10 @@ export const itemProcessingQueue = new Queue<ItemProcessingJobData>(
 
 export const emailQueue = new Queue<EmailJobData>(
   "email",
+  { connection: redisConnection }
+);
+
+export const contentGenerationQueue = new Queue<ContentGenerationJobData>(
+  "content_generation",
   { connection: redisConnection }
 );

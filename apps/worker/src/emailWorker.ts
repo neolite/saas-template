@@ -1,6 +1,6 @@
 import { Worker, type Job } from "bullmq";
 import { redisConnection, type EmailJobData } from "@saas-app/queue";
-import { db, jobs as jobsTable, jobTasks } from "@saas-app/db";
+import { db, jobs as jobsTable, jobTasks, emailDrafts } from "@saas-app/db";
 import {
   resend,
   EMAIL_FROM,
@@ -10,7 +10,7 @@ import {
   SubscriptionConfirmationEmail,
 } from "@saas-app/email";
 import { and, eq, or } from "drizzle-orm";
-import { JOB_STATUS, JOB_TASK_STATUS, JOB_TYPE } from "@saas-app/shared";
+import { JOB_STATUS, JOB_TASK_STATUS, JOB_TYPE, DRAFT_STATUS } from "@saas-app/shared";
 import React from "react";
 import { publishJobStatus } from "./redis";
 
@@ -33,6 +33,7 @@ const SUBJECT_MAP: Record<EmailJobData["template"], string> = {
   "verify-email": "Verify your email address",
   "reset-password": "Reset your password",
   "subscription-confirmation": "Subscription confirmed",
+  "ai-generated": "", // handled separately before reaching SUBJECT_MAP
 };
 
 interface TrackedContext {
@@ -191,6 +192,69 @@ export function createEmailWorker() {
       const { to, template, data } = job.data;
       const trackedJob = await beginTrackedJob(job.data);
 
+      // AI-generated email path: send raw HTML directly
+      if (template === "ai-generated") {
+        const { subject, htmlBody, draftId } = job.data;
+        if (!subject || !htmlBody) {
+          const error = new Error("ai-generated email requires subject and htmlBody");
+          if (trackedJob) await failTrackedJob(trackedJob, error.message);
+          throw error;
+        }
+
+        try {
+          const result = (await resend.emails.send({
+            from: EMAIL_FROM,
+            to,
+            subject,
+            html: htmlBody,
+          })) as SendResult;
+
+          if (result.error) {
+            throw new Error(result.error.message ?? "Email send failed");
+          }
+
+          // Update draft status to sent
+          if (draftId) {
+            const now = new Date();
+            await db
+              .update(emailDrafts)
+              .set({
+                status: DRAFT_STATUS.SENT,
+                sentAt: now,
+                resendMessageId: result.data?.id ?? null,
+                updatedAt: now,
+              })
+              .where(eq(emailDrafts.id, draftId));
+          }
+
+          if (trackedJob) {
+            await completeTrackedJob(trackedJob, {
+              to,
+              template,
+              providerId: result.data?.id ?? null,
+            });
+          }
+
+          console.log(`[EmailWorker] Sent ai-generated email to ${to}`);
+          return;
+        } catch (error) {
+          // Mark draft as failed
+          if (draftId) {
+            await db
+              .update(emailDrafts)
+              .set({ status: DRAFT_STATUS.FAILED, updatedAt: new Date() })
+              .where(eq(emailDrafts.id, draftId));
+          }
+          if (trackedJob) {
+            const message =
+              error instanceof Error ? error.message : "Unexpected email worker error";
+            await failTrackedJob(trackedJob, message);
+          }
+          throw error;
+        }
+      }
+
+      // Standard template email path
       const renderTemplate = TEMPLATE_MAP[template];
       if (!renderTemplate) {
         const error = new Error(`Unknown email template: ${template}`);

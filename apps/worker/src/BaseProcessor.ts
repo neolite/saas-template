@@ -1,17 +1,24 @@
 import { db, jobs as jobsTable, jobTasks } from "@saas-app/db";
 import { eq } from "drizzle-orm";
 import { JOB_STATUS, JOB_TASK_STATUS } from "@saas-app/shared";
-import { itemProcessingQueue, redisConnection } from "@saas-app/queue";
-import type { ItemProcessingJobData } from "@saas-app/queue";
+import type { Queue } from "bullmq";
 
-export abstract class BaseProcessor {
+export interface BaseJobData {
+  jobId: number;
+  jobTaskId: number;
+  userId: number;
+  retryAttempt?: number;
+}
+
+export abstract class BaseProcessor<T extends BaseJobData = BaseJobData> {
   constructor(
     protected readonly jobTask: {
       id: number;
       jobId: number;
       status: string;
     },
-    protected readonly options: ItemProcessingJobData
+    protected readonly options: T,
+    protected readonly retryQueue: Queue
   ) {}
 
   async prepare(): Promise<boolean> {
@@ -72,7 +79,7 @@ export abstract class BaseProcessor {
       .set({ status: JOB_TASK_STATUS.PENDING })
       .where(eq(jobTasks.id, this.jobTask.id));
 
-    await itemProcessingQueue.add(
+    await this.retryQueue.add(
       "process",
       { ...this.options, retryAttempt: retryAttempt + 1 },
       { delay }

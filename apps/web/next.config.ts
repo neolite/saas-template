@@ -19,6 +19,7 @@ const nextConfig: NextConfig = {
     ignoreDuringBuilds: true,
   },
   transpilePackages: [
+    "@saas-app/ai",
     "@saas-app/db",
     "@saas-app/queue",
     "@saas-app/domain",

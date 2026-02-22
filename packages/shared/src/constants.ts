@@ -17,6 +17,28 @@ export const JOB_TASK_STATUS = {
 export const JOB_TYPE = {
   ITEM_PROCESSING: "item_processing",
   EMAIL_SEND: "email_send",
+  CONTENT_GENERATION: "content_generation",
+} as const;
+
+export const DRAFT_STATUS = {
+  PENDING: "pending",
+  APPROVED: "approved",
+  REJECTED: "rejected",
+  SENT: "sent",
+  FAILED: "failed",
+} as const;
+
+export const CAMPAIGN_STATUS = {
+  DRAFT: "draft",
+  ACTIVE: "active",
+  PAUSED: "paused",
+  COMPLETED: "completed",
+} as const;
+
+export const LEAD_SOURCE = {
+  MANUAL: "manual",
+  APOLLO: "apollo",
+  CSV: "csv",
 } as const;
 
 export const SUBSCRIPTION_STATUS = {

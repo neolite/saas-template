@@ -1,12 +1,12 @@
 import { Worker, type Job } from "bullmq";
 import { db, jobTasks, jobs as jobsTable, items } from "@saas-app/db";
 import { eq } from "drizzle-orm";
-import { redisConnection, type ItemProcessingJobData } from "@saas-app/queue";
+import { redisConnection, itemProcessingQueue, type ItemProcessingJobData } from "@saas-app/queue";
 import { JOB_STATUS, JOB_TASK_STATUS } from "@saas-app/shared";
 import { BaseProcessor } from "./BaseProcessor";
 import { publishJobStatus } from "./redis";
 
-class ItemProcessor extends BaseProcessor {
+class ItemProcessor extends BaseProcessor<ItemProcessingJobData> {
   async process(): Promise<void> {
     const ready = await this.prepare();
     if (!ready) return;
@@ -61,7 +61,7 @@ export function createItemProcessingWorker() {
         return;
       }
 
-      const processor = new ItemProcessor(task, job.data);
+      const processor = new ItemProcessor(task, job.data, itemProcessingQueue);
       await processor.process();
 
       // Check if all tasks for this job are done
