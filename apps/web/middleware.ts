@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 
-const PROTECTED = ["/items", "/billing", "/account", "/admin", "/dashboard"];
+const PROTECTED = ["/items", "/emails", "/billing", "/account", "/admin", "/dashboard"];
 const AUTH_PAGES = ["/login", "/register", "/forgot-password", "/reset-password"];
 
 const SESSION_COOKIE_NAME = "sa_session";

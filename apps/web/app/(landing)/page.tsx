@@ -157,7 +157,7 @@ export default function LandingPage() {
           </Typography>
           <Grid container spacing={3}>
             {features.map((feature) => (
-              <Grid key={feature.title} size={{ xs: 12, md: 4 }}>
+              <Grid key={feature.title} item xs={12} md={4}>
                 <Paper
                   sx={{
                     p: 3,
@@ -197,7 +197,7 @@ export default function LandingPage() {
               { name: "Pro", price: "$29", items: "50 items", cta: "Subscribe", highlight: true },
               { name: "Enterprise", price: "$99", items: "Unlimited", cta: "Subscribe" },
             ].map((plan) => (
-              <Grid key={plan.name} size={{ xs: 12, md: 4 }}>
+              <Grid key={plan.name} item xs={12} md={4}>
                 <Paper
                   sx={{
                     p: 4,

@@ -44,6 +44,9 @@ export default async function DashboardLayout({
           <Button component={NextLink} href="/items" color="inherit" sx={{ mr: 1 }}>
             Items
           </Button>
+          <Button component={NextLink} href="/emails" color="inherit" sx={{ mr: 1 }}>
+            Emails
+          </Button>
           {billingEnabled && (
             <Button component={NextLink} href="/billing" color="inherit" sx={{ mr: 1 }}>
               Billing

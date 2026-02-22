@@ -128,7 +128,7 @@ export default function BillingPage() {
 
       <Grid container spacing={3}>
         {plans.map((plan) => (
-          <Grid key={plan.id} size={{ xs: 12, md: 4 }}>
+          <Grid key={plan.id} item xs={12} md={4}>
             <Paper sx={{ p: 3, textAlign: "center" }}>
               <Typography variant="h6" fontWeight={700}>
                 {plan.name}

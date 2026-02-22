@@ -175,3 +175,122 @@ a {
   font-size: 14px;
   color: var(--muted);
 }
+
+.email-generator-page {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.email-generator-header h1 {
+  margin: 0;
+  font-size: 30px;
+  line-height: 1.1;
+  font-weight: 700;
+}
+
+.email-generator-header p {
+  margin: 8px 0 0;
+  color: var(--muted);
+}
+
+.email-generator-card {
+  margin-top: 20px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--card-bg);
+  box-shadow: 0 10px 28px rgba(2, 6, 23, 0.06);
+  padding: 18px;
+}
+
+.email-generator-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.email-generator-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.email-generator-field span {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.email-generator-field input,
+.email-generator-field select {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--text);
+  padding: 10px 12px;
+  font-size: 15px;
+}
+
+.email-generator-field input:focus,
+.email-generator-field select:focus {
+  outline: 2px solid #d4d4d8;
+  outline-offset: 1px;
+}
+
+.email-generator-template-meta {
+  border: 1px dashed var(--border);
+  border-radius: 10px;
+  background: #fafafa;
+  padding: 10px 12px;
+}
+
+.email-generator-template-meta p {
+  margin: 0;
+}
+
+.email-generator-template-meta .subject {
+  margin-top: 6px;
+  color: var(--muted);
+}
+
+.email-generator-alert {
+  margin: 0;
+  border-radius: 10px;
+  padding: 10px 12px;
+  border: 1px solid;
+  font-size: 14px;
+}
+
+.email-generator-alert.error {
+  background: var(--error-bg);
+  color: var(--error-text);
+  border-color: var(--error-border);
+}
+
+.email-generator-alert.success {
+  background: var(--success-bg);
+  color: var(--success-text);
+  border-color: var(--success-border);
+}
+
+.email-generator-submit {
+  appearance: none;
+  border: 0;
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: #fff;
+  background: var(--primary);
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.email-generator-submit:hover {
+  background: var(--primary-hover);
+}
+
+.email-generator-submit:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
