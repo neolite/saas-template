@@ -26,7 +26,7 @@ export default async function AdminDashboard() {
       </Typography>
 
       <Grid container spacing={3}>
-        <Grid size={{ xs: 12, md: 4 }}>
+        <Grid item xs={12} md={4}>
           <Paper sx={{ p: 3, textAlign: "center" }}>
             <Typography variant="h3" fontWeight={700}>
               {userCount}
@@ -34,7 +34,7 @@ export default async function AdminDashboard() {
             <Typography color="text.secondary">Total Users</Typography>
           </Paper>
         </Grid>
-        <Grid size={{ xs: 12, md: 4 }}>
+        <Grid item xs={12} md={4}>
           <Paper sx={{ p: 3, textAlign: "center" }}>
             <Typography variant="h3" fontWeight={700}>
               {activeSubCount}
@@ -42,7 +42,7 @@ export default async function AdminDashboard() {
             <Typography color="text.secondary">Active Subscriptions</Typography>
           </Paper>
         </Grid>
-        <Grid size={{ xs: 12, md: 4 }}>
+        <Grid item xs={12} md={4}>
           <Paper sx={{ p: 3, textAlign: "center" }}>
             <Typography variant="h3" fontWeight={700}>
               {activeJobCount}
