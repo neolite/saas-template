@@ -2,13 +2,6 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import Box from "@mui/material/Box";
-import Button from "@mui/material/Button";
-import TextField from "@mui/material/TextField";
-import Typography from "@mui/material/Typography";
-import Paper from "@mui/material/Paper";
-import Alert from "@mui/material/Alert";
-import Link from "@mui/material/Link";
 import NextLink from "next/link";
 
 export default function LoginPage() {
@@ -31,7 +24,7 @@ export default function LoginPage() {
       });
 
       if (res.ok) {
-        router.push("/");
+        router.push("/items");
         router.refresh();
       } else {
         const data = (await res.json()) as { error?: string };
@@ -43,82 +36,46 @@ export default function LoginPage() {
   };
 
   return (
-    <Box
-      sx={{
-        minHeight: "100vh",
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
-        bgcolor: "background.default",
-        p: 2,
-      }}
-    >
-      <Paper
-        elevation={2}
-        sx={{ width: "100%", maxWidth: 400, p: 4, borderRadius: 2 }}
-      >
-        <Typography variant="h5" fontWeight={700} mb={0.5}>
-          Sign In
-        </Typography>
-        <Typography variant="body2" color="text.secondary" mb={3}>
-          SaaS App
-        </Typography>
+    <main className="auth-page">
+      <section className="auth-card">
+        <h1 className="auth-title">Sign In</h1>
+        <p className="auth-subtitle">SaaS App</p>
 
-        {error && (
-          <Alert severity="error" sx={{ mb: 2 }}>
-            {error}
-          </Alert>
-        )}
+        {error ? <p className="auth-alert auth-alert-error">{error}</p> : null}
 
-        <Box component="form" onSubmit={handleSubmit} noValidate>
-          <TextField
-            label="Email"
-            type="email"
-            fullWidth
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            required
-            autoComplete="email"
-            sx={{ mb: 2 }}
-          />
-          <TextField
-            label="Password"
-            type="password"
-            fullWidth
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            required
-            autoComplete="current-password"
-            sx={{ mb: 1 }}
-          />
-          <Box sx={{ textAlign: "right", mb: 2 }}>
-            <Link
-              component={NextLink}
-              href="/forgot-password"
-              variant="body2"
-              underline="hover"
-            >
-              Forgot password?
-            </Link>
-          </Box>
-          <Button
-            type="submit"
-            variant="contained"
-            fullWidth
-            size="large"
-            disabled={loading}
-          >
+        <form className="auth-form" onSubmit={handleSubmit} noValidate>
+          <label className="auth-field">
+            <span>Email</span>
+            <input
+              type="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              required
+              autoComplete="email"
+            />
+          </label>
+          <label className="auth-field">
+            <span>Password</span>
+            <input
+              type="password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              required
+              autoComplete="current-password"
+            />
+          </label>
+          <div className="auth-inline-link">
+            <NextLink href="/forgot-password">Forgot password?</NextLink>
+          </div>
+          <button type="submit" className="auth-button" disabled={loading}>
             {loading ? "Signing in..." : "Sign In"}
-          </Button>
-        </Box>
+          </button>
+        </form>
 
-        <Typography variant="body2" textAlign="center" mt={2} color="text.secondary">
-          Don&apos;t have an account?{" "}
-          <Link component={NextLink} href="/register" underline="hover">
-            Sign Up
-          </Link>
-        </Typography>
-      </Paper>
-    </Box>
+        <p className="auth-footer">
+          Don&apos;t have an account? <NextLink href="/register">Sign Up</NextLink>
+        </p>
+      </section>
+    </main>
   );
 }

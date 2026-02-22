@@ -2,13 +2,6 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import Box from "@mui/material/Box";
-import Button from "@mui/material/Button";
-import TextField from "@mui/material/TextField";
-import Typography from "@mui/material/Typography";
-import Paper from "@mui/material/Paper";
-import Alert from "@mui/material/Alert";
-import Link from "@mui/material/Link";
 import NextLink from "next/link";
 
 export default function RegisterPage() {
@@ -31,7 +24,7 @@ export default function RegisterPage() {
       });
 
       if (res.ok) {
-        router.push("/");
+        router.push("/items");
         router.refresh();
       } else {
         const data = (await res.json()) as { error?: string; errors?: Record<string, string> };
@@ -43,73 +36,45 @@ export default function RegisterPage() {
   };
 
   return (
-    <Box
-      sx={{
-        minHeight: "100vh",
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
-        bgcolor: "background.default",
-        p: 2,
-      }}
-    >
-      <Paper
-        elevation={2}
-        sx={{ width: "100%", maxWidth: 400, p: 4, borderRadius: 2 }}
-      >
-        <Typography variant="h5" fontWeight={700} mb={0.5}>
-          Create Account
-        </Typography>
-        <Typography variant="body2" color="text.secondary" mb={3}>
-          SaaS App
-        </Typography>
+    <main className="auth-page">
+      <section className="auth-card">
+        <h1 className="auth-title">Create Account</h1>
+        <p className="auth-subtitle">SaaS App</p>
 
-        {error && (
-          <Alert severity="error" sx={{ mb: 2 }}>
-            {error}
-          </Alert>
-        )}
+        {error ? <p className="auth-alert auth-alert-error">{error}</p> : null}
 
-        <Box component="form" onSubmit={handleSubmit} noValidate>
-          <TextField
-            label="Email"
-            type="email"
-            fullWidth
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            required
-            autoComplete="email"
-            sx={{ mb: 2 }}
-          />
-          <TextField
-            label="Password"
-            type="password"
-            fullWidth
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            required
-            autoComplete="new-password"
-            helperText="Minimum 8 characters"
-            sx={{ mb: 3 }}
-          />
-          <Button
-            type="submit"
-            variant="contained"
-            fullWidth
-            size="large"
-            disabled={loading}
-          >
+        <form className="auth-form" onSubmit={handleSubmit} noValidate>
+          <label className="auth-field">
+            <span>Email</span>
+            <input
+              type="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              required
+              autoComplete="email"
+            />
+          </label>
+          <label className="auth-field">
+            <span>Password</span>
+            <input
+              type="password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              required
+              autoComplete="new-password"
+              minLength={8}
+            />
+          </label>
+          <p className="auth-help">Minimum 8 characters.</p>
+          <button type="submit" className="auth-button" disabled={loading}>
             {loading ? "Creating account..." : "Sign Up"}
-          </Button>
-        </Box>
+          </button>
+        </form>
 
-        <Typography variant="body2" textAlign="center" mt={2} color="text.secondary">
-          Already have an account?{" "}
-          <Link component={NextLink} href="/login" underline="hover">
-            Sign In
-          </Link>
-        </Typography>
-      </Paper>
-    </Box>
+        <p className="auth-footer">
+          Already have an account? <NextLink href="/login">Sign In</NextLink>
+        </p>
+      </section>
+    </main>
   );
 }

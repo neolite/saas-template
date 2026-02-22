@@ -1,15 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { Suspense, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import Box from "@mui/material/Box";
-import Button from "@mui/material/Button";
-import TextField from "@mui/material/TextField";
-import Typography from "@mui/material/Typography";
-import Paper from "@mui/material/Paper";
-import Alert from "@mui/material/Alert";
 
-export default function ResetPasswordPage() {
+function ResetPasswordForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const token = searchParams.get("token") ?? "";
@@ -42,52 +36,43 @@ export default function ResetPasswordPage() {
   };
 
   return (
-    <Box
-      sx={{
-        minHeight: "100vh",
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
-        bgcolor: "background.default",
-        p: 2,
-      }}
-    >
-      <Paper
-        elevation={2}
-        sx={{ width: "100%", maxWidth: 400, p: 4, borderRadius: 2 }}
-      >
-        <Typography variant="h5" fontWeight={700} mb={3}>
-          Reset Password
-        </Typography>
+    <main className="auth-page">
+      <section className="auth-card">
+        <h1 className="auth-title">Reset Password</h1>
+        <p className="auth-subtitle">Set a new password for your account.</p>
 
-        {error && (
-          <Alert severity="error" sx={{ mb: 2 }}>
-            {error}
-          </Alert>
-        )}
+        {error ? <p className="auth-alert auth-alert-error">{error}</p> : null}
 
-        <Box component="form" onSubmit={handleSubmit} noValidate>
-          <TextField
-            label="New Password"
-            type="password"
-            fullWidth
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            required
-            helperText="Minimum 8 characters"
-            sx={{ mb: 3 }}
-          />
-          <Button
+        <form className="auth-form" onSubmit={handleSubmit} noValidate>
+          <label className="auth-field">
+            <span>New Password</span>
+            <input
+              type="password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              required
+              minLength={8}
+              autoComplete="new-password"
+            />
+          </label>
+          <p className="auth-help">Minimum 8 characters.</p>
+          <button
             type="submit"
-            variant="contained"
-            fullWidth
-            size="large"
+            className="auth-button"
             disabled={loading || !token}
           >
             {loading ? "Resetting..." : "Set New Password"}
-          </Button>
-        </Box>
-      </Paper>
-    </Box>
+          </button>
+        </form>
+      </section>
+    </main>
+  );
+}
+
+export default function ResetPasswordPage() {
+  return (
+    <Suspense fallback={null}>
+      <ResetPasswordForm />
+    </Suspense>
   );
 }

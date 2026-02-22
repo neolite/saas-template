@@ -1,13 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import Box from "@mui/material/Box";
-import Button from "@mui/material/Button";
-import TextField from "@mui/material/TextField";
-import Typography from "@mui/material/Typography";
-import Paper from "@mui/material/Paper";
-import Alert from "@mui/material/Alert";
-import Link from "@mui/material/Link";
 import NextLink from "next/link";
 
 export default function ForgotPasswordPage() {
@@ -28,57 +21,37 @@ export default function ForgotPasswordPage() {
   };
 
   return (
-    <Box
-      sx={{
-        minHeight: "100vh",
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
-        bgcolor: "background.default",
-        p: 2,
-      }}
-    >
-      <Paper
-        elevation={2}
-        sx={{ width: "100%", maxWidth: 400, p: 4, borderRadius: 2 }}
-      >
-        <Typography variant="h5" fontWeight={700} mb={3}>
-          Forgot Password
-        </Typography>
+    <main className="auth-page">
+      <section className="auth-card">
+        <h1 className="auth-title">Forgot Password</h1>
+        <p className="auth-subtitle">Recover your account access.</p>
 
         {sent ? (
-          <Alert severity="success">
+          <p className="auth-alert auth-alert-success">
             If an account with that email exists, we sent a reset link.
-          </Alert>
+          </p>
         ) : (
-          <Box component="form" onSubmit={handleSubmit} noValidate>
-            <TextField
-              label="Email"
-              type="email"
-              fullWidth
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              required
-              sx={{ mb: 3 }}
-            />
-            <Button
-              type="submit"
-              variant="contained"
-              fullWidth
-              size="large"
-              disabled={loading}
-            >
+          <form className="auth-form" onSubmit={handleSubmit} noValidate>
+            <label className="auth-field">
+              <span>Email</span>
+              <input
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                required
+                autoComplete="email"
+              />
+            </label>
+            <button type="submit" className="auth-button" disabled={loading}>
               {loading ? "Sending..." : "Send Reset Link"}
-            </Button>
-          </Box>
+            </button>
+          </form>
         )}
 
-        <Typography variant="body2" textAlign="center" mt={2} color="text.secondary">
-          <Link component={NextLink} href="/login" underline="hover">
-            Back to Sign In
-          </Link>
-        </Typography>
-      </Paper>
-    </Box>
+        <p className="auth-footer">
+          <NextLink href="/login">Back to Sign In</NextLink>
+        </p>
+      </section>
+    </main>
   );
 }

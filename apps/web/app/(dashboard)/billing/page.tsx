@@ -26,6 +26,7 @@ export default function BillingPage() {
   const [plans, setPlans] = useState<Plan[]>([]);
   const [subscription, setSubscription] = useState<Subscription | null>(null);
   const [loading, setLoading] = useState("");
+  const [error, setError] = useState("");
 
   useEffect(() => {
     fetch("/api/me")
@@ -35,31 +36,55 @@ export default function BillingPage() {
     fetch("/api/billing/plans")
       .then((r) => r.json())
       .then(setPlans)
-      .catch(() => {});
+      .catch(() => setError("Failed to load billing plans"));
   }, []);
 
   const handleCheckout = async (planId: number) => {
+    setError("");
     setLoading(String(planId));
-    const res = await fetch("/api/billing/checkout", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ planId }),
-    });
-    const data = await res.json();
-    if (data.url) {
-      window.location.href = data.url;
+    try {
+      const res = await fetch("/api/billing/checkout", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ planId }),
+      });
+      const data = (await res.json().catch(() => ({}))) as { url?: string; error?: string };
+      if (!res.ok) {
+        setError(data.error ?? "Checkout is unavailable right now");
+        return;
+      }
+      if (data.url) {
+        window.location.href = data.url;
+        return;
+      }
+      setError("Checkout session URL is missing");
+    } catch {
+      setError("Checkout request failed");
+    } finally {
+      setLoading("");
     }
-    setLoading("");
   };
 
   const handlePortal = async () => {
+    setError("");
     setLoading("portal");
-    const res = await fetch("/api/billing/portal", { method: "POST" });
-    const data = await res.json();
-    if (data.url) {
-      window.location.href = data.url;
+    try {
+      const res = await fetch("/api/billing/portal", { method: "POST" });
+      const data = (await res.json().catch(() => ({}))) as { url?: string; error?: string };
+      if (!res.ok) {
+        setError(data.error ?? "Billing portal is unavailable right now");
+        return;
+      }
+      if (data.url) {
+        window.location.href = data.url;
+        return;
+      }
+      setError("Portal URL is missing");
+    } catch {
+      setError("Portal request failed");
+    } finally {
+      setLoading("");
     }
-    setLoading("");
   };
 
   return (
@@ -74,6 +99,11 @@ export default function BillingPage() {
           {subscription.itemLimit > 0
             ? ` - ${subscription.itemLimit} items`
             : " - Unlimited items"}
+        </Alert>
+      )}
+      {error && (
+        <Alert severity="error" sx={{ mb: 3 }}>
+          {error}
         </Alert>
       )}
 

@@ -1,10 +1,17 @@
 import { NextResponse } from "next/server";
 import { requireAuth } from "@/lib/auth";
-import { stripe } from "@/lib/stripe";
+import { stripe, stripeConfigured } from "@/lib/stripe";
 import { db, users } from "@saas-app/db";
 import { eq } from "drizzle-orm";
 
 export async function POST() {
+  if (!stripeConfigured) {
+    return NextResponse.json(
+      { error: "Stripe is not configured on server" },
+      { status: 503 }
+    );
+  }
+
   let user: { id: number };
   try {
     const auth = await requireAuth();
@@ -27,12 +34,20 @@ export async function POST() {
     );
   }
 
-  const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000";
+  try {
+    const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000";
 
-  const session = await stripe.billingPortal.sessions.create({
-    customer: dbUser.stripeCustomerId,
-    return_url: `${appUrl}/billing`,
-  });
+    const session = await stripe.billingPortal.sessions.create({
+      customer: dbUser.stripeCustomerId,
+      return_url: `${appUrl}/billing`,
+    });
 
-  return NextResponse.json({ url: session.url });
+    return NextResponse.json({ url: session.url });
+  } catch (error) {
+    const message = error instanceof Error ? error.message : "Portal failed";
+    return NextResponse.json(
+      { error: message.slice(0, 300) },
+      { status: 500 }
+    );
+  }
 }
