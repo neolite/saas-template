@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { requireAuth } from "@/lib/auth";
-import { getEmailTemplateDefinitions } from "@saas-app/email";
+import { getEmailTemplateDefinitions } from "@saas-app/email/src/templates/registry";
 
 export async function GET() {
   try {

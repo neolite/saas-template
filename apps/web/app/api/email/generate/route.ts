@@ -7,7 +7,7 @@ import {
   EMAIL_TEMPLATE_DEFINITIONS,
   validateEmailTemplateData,
   type EmailTemplateId,
-} from "@saas-app/email";
+} from "@saas-app/email/src/templates/registry";
 import { eq } from "drizzle-orm";
 import { z } from "zod";
 
